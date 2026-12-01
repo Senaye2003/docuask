@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface DocumentService {
-    Document createDocument(Long id, String title, String description, Instant createdAt);
+    Document createDocument(Document request);
 
     public Optional<Document> findById(Long id);
 
