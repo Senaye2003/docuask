@@ -14,7 +14,7 @@ import java.util.List;
 public class DocumentController {
     private DocumentService documentService;
     public DocumentController(DocumentService documentService) {
-        this.documentSerivice = documentService;
+        this.documentService = documentService;
     }
 
     @GetMapping
@@ -32,9 +32,5 @@ public class DocumentController {
 
         return documentService.createDocument(document);
     }
-
-
-
-
 
 }

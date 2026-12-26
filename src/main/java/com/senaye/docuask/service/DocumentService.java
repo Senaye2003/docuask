@@ -1,36 +1,33 @@
 package com.senaye.docuask.service;
 
 import com.senaye.docuask.dto.Document;
+import com.senaye.docuask.dto.DocumentRepo;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.concurrent.atomic.AtomicLong;
+
 
 @Service
 public class DocumentService {
-    public final List<Document> documents = new ArrayList<>();
-    private final AtomicLong nextId = new AtomicLong(1);
+    public final DocumentRepo documentRepo;
+    public DocumentService(DocumentRepo documentRepo) {
+        this.documentRepo = documentRepo;
+    }
 
+    long nextId = 1;
 
-    public List<Document> findAllDocs() {
-        return new ArrayList<>(documents);
+    public List<Document> findAll() {
+        return documentRepo.findAll();
+    }
+
+    public Document findById(Long id) {
+        return documentRepo.findById(id).orElse(null);
     }
 
 
-    public Document createDocument(Document request) {
-        Document newDoc = new Document(nextId.getAndIncrement(), request.title(), request.description(), Instant.now());
-        documents.add(newDoc);
-        return newDoc;
+    public Document createDocument(Document newDocument) {
+        Document newDoc = new Document(newDocument.getTitle(), newDocument.getDescription(), Instant.now());
+        return documentRepo.save(newDoc);
     }
-
-
-    public Optional <Document> findById(Long id) {
-        return documents.stream()
-                .filter(doc -> doc.id().equals(id))
-                .findFirst();
-    }
-
 }
