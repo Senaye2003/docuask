@@ -1,5 +1,6 @@
 package com.senaye.docuask.service;
 
+import com.senaye.docuask.dto.Document;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
