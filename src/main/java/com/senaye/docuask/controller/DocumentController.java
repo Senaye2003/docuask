@@ -1,6 +1,5 @@
 package com.senaye.docuask.controller;
 
-import com.senaye.docuask.dto.Document;
 import com.senaye.docuask.service.DocumentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
