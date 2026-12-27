@@ -1,8 +1,8 @@
 package com.senaye.docuask.controller;
 
 import com.senaye.docuask.dto.Document;
+import com.senaye.docuask.exceptions.DocumentNotFoundExceptionHandler;
 import com.senaye.docuask.service.DocumentService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,9 +28,29 @@ public class DocumentController {
     }
 
     @PostMapping
-    public Document save(@RequestBody Document document) {
+    public ResponseEntity<Document> create(@RequestBody Document document) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(documentService.create(document));
+    }
 
-        return documentService.createDocument(document);
+    @PutMapping("/{id}")
+    public Document update(@PathVariable Long id, @RequestBody Document document) {
+        return documentService.update(id, document);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        documentService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search")
+    public List<Document> search(@RequestParam String title) {
+        return documentService.search(title);
+    }
+
+    @ExceptionHandler(DocumentNotFoundExceptionHandler.class)
+    public ResponseEntity<String> handleDocumentNotFoundException(DocumentNotFoundExceptionHandler handler) {
+        return new ResponseEntity<>(handler.getMessage(), HttpStatus.NOT_FOUND);
     }
 
 }
