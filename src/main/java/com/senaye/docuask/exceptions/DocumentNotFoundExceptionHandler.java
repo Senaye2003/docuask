@@ -1,7 +1,7 @@
 package com.senaye.docuask.exceptions;
 
-public class DocumentExceptionHandler extends RuntimeException {
-    public DocumentExceptionHandler(final String message) {
+public class DocumentNotFoundExceptionHandler extends RuntimeException {
+    public DocumentNotFoundExceptionHandler(final String message) {
         super(message);
     }
 }

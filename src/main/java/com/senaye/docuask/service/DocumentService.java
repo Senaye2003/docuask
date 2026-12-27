@@ -2,7 +2,7 @@ package com.senaye.docuask.service;
 
 import com.senaye.docuask.dto.Document;
 import com.senaye.docuask.dto.DocumentRepo;
-import com.senaye.docuask.exceptions.DocumentExceptionHandler;
+import com.senaye.docuask.exceptions.DocumentNotFoundExceptionHandler;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -23,26 +23,28 @@ public class DocumentService {
     }
 
     public Document findById(Long id) {
-        return documentRepo.findById(id).orElseThrow(()-> new DocumentExceptionHandler("Document with id " + id + " not found"));
+        return documentRepo.findById(id).orElseThrow(()-> new DocumentNotFoundExceptionHandler("Document with id " + id + " not found"));
     }
 
 
-    public Document createDocument(Document newDocument) {
+    public Document create(Document newDocument) {
         Document newDoc = new Document(newDocument.getTitle(), newDocument.getDescription(), Instant.now());
         return documentRepo.save(newDoc);
     }
 
-    public void deleteById(Long id) {
+    public void delete(Long id) {
         Document newDoc = findById(id);
         documentRepo.delete(newDoc);
     }
 
-    public Document updateDocument(Document updatedDocument) {
-        Document document = new Document(updatedDocument.getTitle(), updatedDocument.getDescription(), Instant.now());
-        return documentRepo.save(document);
+    public Document update(Long id, Document updatedDocument) {
+        Document doc = findById(updatedDocument.getId());
+        doc.setTitle(updatedDocument.getTitle());
+        doc.setDescription(updatedDocument.getDescription());
+        return documentRepo.save(doc);
     }
 
-    public void search(String search) {
-        List<Document> documents = documentRepo.findAllByTitleContainingIgnoreCase(search);
+    public List<Document> search(String title) {
+        return documentRepo.findAllByTitleContainingIgnoreCase(title);
     }
 }
