@@ -1,4 +1,4 @@
-package com.senaye.docuask.dto;
+package com.senaye.docuask.model;
 
 
 import jakarta.persistence.*;

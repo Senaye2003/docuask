@@ -1,7 +1,7 @@
 package com.senaye.docuask.service;
 
-import com.senaye.docuask.dto.Document;
-import com.senaye.docuask.dto.DocumentRepo;
+import com.senaye.docuask.model.Document;
+import com.senaye.docuask.repository.DocumentRepo;
 import com.senaye.docuask.exceptions.DocumentNotFoundExceptionHandler;
 import org.springframework.stereotype.Service;
 
@@ -38,7 +38,7 @@ public class DocumentService {
     }
 
     public Document update(Long id, Document updatedDocument) {
-        Document doc = findById(updatedDocument.getId());
+        Document doc = findById(id);
         doc.setTitle(updatedDocument.getTitle());
         doc.setDescription(updatedDocument.getDescription());
         return documentRepo.save(doc);

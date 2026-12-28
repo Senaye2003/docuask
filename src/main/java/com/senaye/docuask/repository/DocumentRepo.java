@@ -1,4 +1,5 @@
-package com.senaye.docuask.dto;
+package com.senaye.docuask.repository;
+import com.senaye.docuask.model.Document;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

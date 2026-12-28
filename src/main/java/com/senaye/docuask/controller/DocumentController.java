@@ -1,6 +1,6 @@
 package com.senaye.docuask.controller;
 
-import com.senaye.docuask.dto.Document;
+import com.senaye.docuask.model.Document;
 import com.senaye.docuask.exceptions.DocumentNotFoundExceptionHandler;
 import com.senaye.docuask.service.DocumentService;
 import org.springframework.http.HttpStatus;
