@@ -51,9 +51,5 @@ public class DocumentController {
         return documentService.search(title);
     }
 
-    @ExceptionHandler(DocumentNotFoundExceptionHandler.class)
-    public ResponseEntity<String> handleDocumentNotFoundException(DocumentNotFoundExceptionHandler handler) {
-        return new ResponseEntity<>(handler.getMessage(), HttpStatus.NOT_FOUND);
-    }
 
 }
