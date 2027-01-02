@@ -1,8 +1,11 @@
 package com.senaye.docuask.controller;
 
+import com.senaye.docuask.dto.CreateDocumentRequest;
+import com.senaye.docuask.dto.UpdateDocumentRequest;
 import com.senaye.docuask.model.Document;
 import com.senaye.docuask.exceptions.DocumentNotFoundExceptionHandler;
 import com.senaye.docuask.service.DocumentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,12 +31,12 @@ public class DocumentController {
     }
 
     @PostMapping
-    public ResponseEntity<Document> create(@RequestBody Document document) {
+    public ResponseEntity<Document> create(@Valid @RequestBody CreateDocumentRequest document) {
         return ResponseEntity.status(HttpStatus.CREATED).body(documentService.create(document));
     }
 
     @PutMapping("/{id}")
-    public Document update(@PathVariable Long id, @RequestBody Document document) {
+    public Document update(@PathVariable Long id, @Valid @RequestBody UpdateDocumentRequest document) {
         return documentService.update(id, document);
     }
 
