@@ -1,5 +1,7 @@
 package com.senaye.docuask.service;
 
+import com.senaye.docuask.dto.CreateDocumentRequest;
+import com.senaye.docuask.dto.UpdateDocumentRequest;
 import com.senaye.docuask.model.Document;
 import com.senaye.docuask.repository.DocumentRepo;
 import com.senaye.docuask.exceptions.DocumentNotFoundExceptionHandler;
@@ -27,8 +29,8 @@ public class DocumentService {
     }
 
 
-    public Document create(Document newDocument) {
-        Document newDoc = new Document(newDocument.getTitle(), newDocument.getDescription(), Instant.now());
+    public Document create(CreateDocumentRequest newDocument) {
+        Document newDoc = new Document(newDocument.title(), newDocument.description(), Instant.now());
         return documentRepo.save(newDoc);
     }
 
@@ -37,10 +39,10 @@ public class DocumentService {
         documentRepo.delete(newDoc);
     }
 
-    public Document update(Long id, Document updatedDocument) {
+    public Document update(Long id, UpdateDocumentRequest updatedDocument) {
         Document doc = findById(id);
-        doc.setTitle(updatedDocument.getTitle());
-        doc.setDescription(updatedDocument.getDescription());
+        doc.setTitle(updatedDocument.title());
+        doc.setDescription(updatedDocument.description());
         return documentRepo.save(doc);
     }
 
